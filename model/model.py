@@ -50,4 +50,26 @@ class Model:
         :return: una tupla (cammino, costo), dove cammino è una lista di Gene.
                  Se non si può percorrere alcun arco, ([gene_sorgente], 0).
         """
-        # TODO
+        # Condizioni
+        #Trovare cammino di costo massimo
+        #parta dal gene selezionato;
+        #attraversi esclusivamente archi di peso maggiore di S;
+        #non contenga geni ripetuti.
+        self._percorso_ottimo = [gene_sorgente]
+        self._costo_ottimo = -1
+        return self._percorso_ottimo,self._costo_ottimo
+
+
+    def _ricorsione(self,gene_sorgente, soglia,parziale,costo_attuale):
+        #Condizione aggiornamento
+        if costo_attuale>self._costo_ottimo:
+            self._costo_ottimo = costo_attuale
+            self._percorso_ottimo = parziale.copy()
+        ultimo_gene = parziale[-1]
+
+        for vicino in self._grafo.neighbors(ultimo_gene):
+            peso = self._grafo[vicino][ultimo_gene]["weight"]
+            if peso > soglia and vicino not in parziale:
+                parziale.append(vicino)
+                self._ricorsione(vicino, soglia, parziale, costo_attuale+peso)
+                parziale.pop()
