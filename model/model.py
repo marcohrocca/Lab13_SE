@@ -59,11 +59,11 @@ class Model:
         self._percorso_ottimo=[]
         parziale = [gene_sorgente]
         self._costo_ottimo = -1
-        self._ricorsione(gene_sorgente,soglia,parziale,0)
+        self._ricorsione(soglia,parziale,0)
         return self._percorso_ottimo,self._costo_ottimo
 
 
-    def _ricorsione(self,vicino, soglia,parziale,costo_attuale):
+    def _ricorsione(self, soglia, parziale, costo_attuale):
         #Condizione aggiornamento
         if costo_attuale>self._costo_ottimo:
             self._costo_ottimo = costo_attuale
@@ -74,5 +74,5 @@ class Model:
             peso = self._grafo[vicino][ultimo_gene]["correlazione"]
             if peso > soglia and vicino not in parziale:
                 parziale.append(vicino)
-                self._ricorsione(vicino, soglia, parziale, costo_attuale+peso)
+                self._ricorsione( soglia, parziale, costo_attuale+peso)
                 parziale.pop()
