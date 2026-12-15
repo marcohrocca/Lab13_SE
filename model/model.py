@@ -5,6 +5,7 @@ from database.DAO import DAO
 
 class Model:
     def __init__(self):
+        self._percorso_ottimo = None
         self._lista_geni = []
         self._dizionario_geni = {}
         self._grafo = None
@@ -55,12 +56,14 @@ class Model:
         #parta dal gene selezionato;
         #attraversi esclusivamente archi di peso maggiore di S;
         #non contenga geni ripetuti.
-        self._percorso_ottimo = [gene_sorgente]
+        self._percorso_ottimo=[]
+        parziale = [gene_sorgente]
         self._costo_ottimo = -1
+        self._ricorsione(gene_sorgente,soglia,parziale,0)
         return self._percorso_ottimo,self._costo_ottimo
 
 
-    def _ricorsione(self,gene_sorgente, soglia,parziale,costo_attuale):
+    def _ricorsione(self,vicino, soglia,parziale,costo_attuale):
         #Condizione aggiornamento
         if costo_attuale>self._costo_ottimo:
             self._costo_ottimo = costo_attuale
@@ -68,7 +71,7 @@ class Model:
         ultimo_gene = parziale[-1]
 
         for vicino in self._grafo.neighbors(ultimo_gene):
-            peso = self._grafo[vicino][ultimo_gene]["weight"]
+            peso = self._grafo[vicino][ultimo_gene]["correlazione"]
             if peso > soglia and vicino not in parziale:
                 parziale.append(vicino)
                 self._ricorsione(vicino, soglia, parziale, costo_attuale+peso)
